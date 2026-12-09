@@ -3,285 +3,491 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>notXeon | Aion 2 Chanter guides, PvP and live streams</title>
-<meta name="description" content="notXeon plays MMOs and extraction games, right now Aion 2 as a Chanter. Guides on YouTube, live on Twitch most mornings.">
+<title>notXeon | Gameplay, guides and highlights</title>
+<meta name="description" content="notXeon plays MMOs and extraction games. Guides on YouTube, live on Twitch most mornings.">
 <link rel="canonical" href="https://notxeon.com/">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://notxeon.com/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="notXeon">
-<meta property="og:description" content="Aion 2 Chanter guides, PvP and live streams.">
+<meta property="og:description" content="Gameplay, guides and highlights. Live on Twitch most mornings.">
 <meta property="og:image" content="https://notxeon.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@notXeonTV">
 <meta name="theme-color" content="#08090c">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/Lora.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url(/assets/Poppins-Regular.woff2) format("woff2")}
 @font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(/assets/Poppins-Medium.woff2) format("woff2")}
 @font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url(/assets/Poppins-Bold.woff2) format("woff2")}
 @font-face{font-family:"Lora";font-weight:400 700;font-display:swap;src:url(/assets/Lora.woff2) format("woff2")}
 :root{
-  --bg:#08090c; --panel:#101116; --panel2:#15171d; --line:#22252d;
+  --bg:#08090c; --bg2:#0a0b0f; --panel:#101116; --panel2:#15171d; --line:#22252d;
   --fg:#e2e0da; --muted:#968c80; --amber:#e8963e; --hot:#f8bd76; --steel:#6f8aa6;
   --yt:#ff0033; --tw:#9146ff; --dc:#5865f2;
+  --rim:rgba(232,150,62,.26);
+  --glass:rgba(13,14,19,.78);
   color-scheme:dark;
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font:400 16px/1.65 "Poppins",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 "Poppins",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
 
-/* top bar */
-.bar{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.bar.solid{background:rgba(8,9,12,.86);backdrop-filter:blur(10px);border-color:var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px var(--amber),0 0 16px rgba(232,150,62,.35)}
-.wm{font:600 22px/1 "Lora",Georgia,serif;letter-spacing:.03em}
-.nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
-.nav a{color:var(--muted);text-decoration:none;font:500 13px "Poppins";padding:6px 10px;border-radius:8px;transition:color .2s,background .2s}
-.nav a:hover{color:var(--fg);background:rgba(255,255,255,.04)}
-@media (max-width:720px){.nav{display:none}}
+/* ---------- world background: dimmed hero loop behind everything ---------- */
+.world{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg)}
+.world video,.world img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.shade{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,9,12,.9) 0%,rgba(8,9,12,.55) 45%,rgba(8,9,12,.15) 75%),
+             linear-gradient(0deg,rgba(8,9,12,.85) 0%,rgba(8,9,12,0) 40%)}
+.dim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(8,9,12,.86);opacity:0;transition:opacity .2s linear}
+/* faint scan grid, very quiet */
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(111,138,166,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(111,138,166,.05) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
-.hero::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(8,9,12,.92) 0%,rgba(8,9,12,.55) 42%,rgba(8,9,12,0) 70%),
-  linear-gradient(0deg,var(--bg) 0%,rgba(8,9,12,0) 28%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-block:120px 90px}
-.kicker{font:700 12.5px/1 "Poppins";letter-spacing:.32em;text-transform:uppercase;color:var(--amber)}
-.hero h1{font:600 clamp(58px,10vw,128px)/.95 "Lora",Georgia,serif;letter-spacing:.01em;margin:18px 0 22px}
-.hero p.lead{max-width:470px;color:#cfccc4;font-size:17.5px}
-.live{display:none;align-items:center;gap:8px;margin-top:22px;font:700 12px/1 "Poppins";letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;
-  background:rgba(145,70,255,.18);border:1px solid rgba(145,70,255,.6);padding:9px 14px;border-radius:999px;width:max-content}
-.live.on{display:inline-flex}
-.live i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:pulse 2s ease-in-out infinite}
+/* ---------- HUD panel: glass, thin amber rim, corner brackets ---------- */
+.hud{position:relative;background:var(--glass);border:1px solid var(--rim);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(248,189,118,.06)}
+.hud::before{content:"";position:absolute;inset:-4px;pointer-events:none;
+  --c:var(--amber); --l:16px; --w:2px;
+  background:
+    linear-gradient(var(--c),var(--c)) top left/var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c),var(--c)) top left/var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) top right/var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c),var(--c)) top right/var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom left/var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/var(--w) var(--l) no-repeat}
+/* window title strip */
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 22px;border-bottom:1px solid var(--rim);
+  background:linear-gradient(90deg,rgba(232,150,62,.12),rgba(232,150,62,0) 60%)}
+.tbar h2,.tbar h3{font:700 15px/1 "Poppins";letter-spacing:.14em;text-transform:uppercase;color:var(--hot);display:flex;align-items:center;gap:12px}
+.tbar h2::before,.tbar h3::before{content:"";width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--amber);flex:none}
+.tbar h2 .sub2{font:500 13px/1 "Poppins";letter-spacing:0;text-transform:none;color:var(--muted)}
+.tbar .aside{font:500 13px/1 "Poppins";color:var(--muted)}
+.tbar a.aside{color:var(--fg);border:1px solid var(--line);padding:9px 14px;background:rgba(255,255,255,.02);transition:border-color .2s,color .2s}
+.tbar a.aside:hover{border-color:var(--amber);color:var(--hot)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:30;height:84px;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.bar.solid{background:rgba(8,9,12,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--rim)}
+.bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand .av{position:relative;width:54px;height:54px;flex:none}
+.brand .av img{width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 2px var(--amber),0 0 22px rgba(232,150,62,.35)}
+.brand .av::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(232,150,62,.25)}
+.wm{font:600 32px/1 "Lora",Georgia,serif;letter-spacing:.02em}
+.wm small{display:block;font:500 11.5px/1 "Poppins";letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+.icons{display:flex;align-items:center;gap:10px}
+.ib{position:relative;width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(16,17,22,.7);
+  transition:border-color .2s,background .2s,transform .2s}
+.ib:hover{border-color:var(--amber);background:rgba(232,150,62,.08);transform:translateY(-1px)}
+.ib img.yt{width:30px;height:auto}
+.ib img.tw{width:24px;height:auto}
+.ib img.dc{width:28px;height:auto}
+.ib img.tt{width:22px;height:auto}
+.ib img.xx{width:21px;height:auto}
+.ic img.tt{width:26px;height:auto}
+.ic img.xx{width:24px;height:auto}
+.ib .tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 "Poppins";
+  padding:7px 10px;background:var(--panel2);border:1px solid var(--rim);opacity:0;pointer-events:none;transition:opacity .2s}
+.ib:hover .tip,.ib:focus-visible .tip{opacity:1}
+.sub{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px;background:var(--yt);color:#fff;font:700 14.5px/1 "Poppins";margin-left:6px;transition:filter .2s}
+.sub:hover{filter:brightness(1.1)}
+.sub::before{content:"";width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ibdot{display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 2px var(--bg),0 0 10px #ff3b3b;animation:pulse 2s ease-in-out infinite}
+body.is-live .ibdot{display:block}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 14.5px/1 "Poppins";text-decoration:none;padding:14px 20px;border-radius:12px;transition:transform .2s,filter .2s,background .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+/* ---------- hero: character sheet ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70px}
+.sheet{width:min(560px,100%)}
+.np{display:flex;gap:20px;align-items:center;padding:26px 26px 22px}
+.np .ring{position:relative;flex:none;width:104px;height:104px}
+.np .ring img{width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 2px var(--amber),0 0 30px rgba(232,150,62,.35)}
+.np .ring b{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font:700 11px/1 "Poppins";letter-spacing:.14em;text-transform:uppercase;
+  background:var(--bg);border:1px solid var(--amber);color:var(--hot);padding:5px 8px;white-space:nowrap}
+.np h1{font:600 clamp(46px,6vw,64px)/.95 "Lora",Georgia,serif;letter-spacing:.01em}
+.np .title{color:var(--hot);font:500 14.5px/1.3 "Poppins";margin-top:10px}
+.np .title span{color:var(--muted)}
+.intro{padding:0 26px 22px;color:#cfccc4;font-size:16px}
+.attrs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.attr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 26px;border-bottom:1px solid rgba(34,37,45,.7)}
+.attr:nth-child(odd){border-right:1px solid rgba(34,37,45,.7)}
+.attr:nth-last-child(-n+2){border-bottom:0}
+.attr dt{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.attr dd{font:600 15px/1.2 "Poppins";text-align:right}
+.attr dd.am{color:var(--hot)}
+.stats{padding:20px 26px 6px;display:grid;gap:16px}
+.stat .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.stat .row span{color:var(--muted);font-size:13.5px}
+.stat .row b{font:700 20px/1 "Poppins";color:var(--fg)}
+.bar2{position:relative;height:12px;background:#0b0c10;border:1px solid var(--line);overflow:hidden}
+.bar2 i{position:absolute;inset:0 auto 0 0;width:var(--v);transform-origin:left;
+  background:linear-gradient(90deg,#8a4f1a,var(--amber) 70%,var(--hot));box-shadow:0 0 14px rgba(232,150,62,.45);animation:fill 1.6s cubic-bezier(.2,.7,.2,1) both .3s}
+.bar2 i.steel{background:linear-gradient(90deg,#33475c,var(--steel));box-shadow:0 0 12px rgba(111,138,166,.35)}
+.bar2::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(8,9,12,.85) calc(10% - 2px) 10%)}
+@keyframes fill{from{transform:scaleX(0)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:22px 26px 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 20px;font:700 14.5px/1 "Poppins";border:1px solid transparent;transition:filter .2s,border-color .2s,background .2s}
+.btn:hover{filter:brightness(1.1)}
 .btn.yt{background:var(--yt);color:#fff}
 .btn.tw{background:var(--tw);color:#fff}
-.btn.dc{background:var(--dc);color:#fff}
-.btn.ghost{border:1px solid rgba(226,224,218,.22);color:var(--fg)}
-.btn.ghost:hover{background:rgba(255,255,255,.05)}
-.btn img{height:15px;width:auto}
-.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:1;width:22px;height:36px;border:1.5px solid rgba(226,224,218,.3);border-radius:12px}
-.scroll::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--amber);animation:drop 2.4s ease-in-out infinite}
-@keyframes drop{60%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.btn.tw img{width:16px;height:auto;filter:brightness(0) invert(1)}
+.btn.ghost{border-color:rgba(226,224,218,.22);color:var(--fg);background:rgba(255,255,255,.02)}
+.btn.ghost:hover{border-color:var(--amber);color:var(--hot)}
+.btn.amber{background:var(--amber);color:#14100a}
+/* live status */
+.status{width:min(560px,100%);margin-bottom:22px}
+.status .on{display:none}
+body.is-live .status .off{display:none}
+body.is-live .status .on{display:block}
+.off{display:flex;align-items:center;gap:14px;padding:12px 18px}
+.gdot{width:9px;height:9px;border-radius:50%;background:#5b5650;flex:none}
+.off div{flex:1;min-width:0}
+.off b{display:block;font:600 14px/1.3 "Poppins"}
+.off span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.flw{flex:none;color:var(--hot);font:600 13.5px/1 "Poppins";border-bottom:1px solid rgba(248,189,118,.4);padding-bottom:2px}
+body.is-live .status{border-color:rgba(145,70,255,.65);background:linear-gradient(120deg,rgba(145,70,255,.2),rgba(13,14,19,.82) 60%);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 50px rgba(145,70,255,.18)}
+body.is-live .status::before{--c:var(--tw)}
+.on{padding:18px 22px 20px}
+.lhead{display:flex;align-items:center;gap:10px}
+.lhead b{font:700 15px/1 "Poppins";letter-spacing:.16em;text-transform:uppercase}
+.lhead .dot{width:10px;height:10px;animation-duration:2s}
+.lhead .lt{width:18px;height:auto;margin-left:auto}
+.ltitle{font:600 17px/1.4 "Poppins";margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lbtns{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.lbtns .btn{cursor:pointer;font-family:"Poppins"}
+.lbtns .btn::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.lopen{color:var(--fg);font:600 14px/1 "Poppins";border-bottom:1px solid rgba(226,224,218,.35);padding-bottom:2px}
+.lopen:hover{color:#c9adff}
+/* player modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,7,.86);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.mbox{position:relative;width:min(1100px,100%);border:1px solid rgba(145,70,255,.55)}
+.mbox::before{--c:var(--tw)}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid rgba(145,70,255,.35)}
+.mtop b{font:700 13px/1 "Poppins";letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.mclose{width:40px;height:40px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg);font:400 24px/1 "Poppins";cursor:pointer}
+.mclose:hover{border-color:var(--amber);color:var(--hot)}
+.mframe{aspect-ratio:16/9;background:#000}
+.mframe iframe{width:100%;height:100%;border:0;display:block}
 
-/* sections */
-section{padding-block:90px}
-.head{margin-bottom:34px}
-.head h2{font:700 clamp(28px,4vw,40px)/1.1 "Poppins";text-transform:uppercase;letter-spacing:.02em;margin-top:12px}
-.rule{height:1px;background:linear-gradient(90deg,var(--amber),rgba(111,138,166,.5) 40%,transparent);margin-top:20px;max-width:340px}
+/* ---------- sections ---------- */
+section{padding-block:70px}
 
-/* platform cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:18px;text-decoration:none;background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
-.card::before{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:linear-gradient(135deg,var(--c,var(--amber)),transparent 55%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s}
-.card:hover{transform:translateY(-3px);border-color:transparent}
-.card:hover::before{opacity:1}
-.card .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.card .mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--c,var(--amber));font:700 15px "Poppins";color:#fff}
-.card .mark img{width:26px;height:auto}
-.card .go{color:var(--muted);font-size:20px;transition:color .25s,transform .25s}
-.card:hover .go{color:var(--fg);transform:translateX(3px)}
-.card b{font:700 19px/1.2 "Poppins"}
-.card span{color:var(--muted);font-size:14.5px}
-.card .handle{color:var(--hot);font:500 13.5px "Poppins";margin-top:auto;padding-top:10px}
+/* quest log */
+.qlog{display:grid;grid-template-columns:1.05fr 1fr}
+.qlist{list-style:none;border-right:1px solid var(--rim)}
+.q{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;padding:13px 20px;border-bottom:1px solid rgba(34,37,45,.8);
+  border-left:3px solid transparent;transition:background .2s,border-color .2s}
+.qlist li:last-child .q{border-bottom:0}
+.q:hover,.q.sel{background:linear-gradient(90deg,rgba(232,150,62,.13),rgba(232,150,62,.02));border-left-color:var(--amber)}
+.q .n{font:700 13px/1 "Poppins";color:var(--muted);text-align:center}
+.q.sel .n{color:var(--hot)}
+.q .th{aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.q .th img{width:100%;height:100%;object-fit:cover}
+.q h4{font:600 14.5px/1.35 "Poppins"}
+.q .meta{color:var(--muted);font-size:13px;margin-top:4px}
+.q .meta b{color:var(--hot);font-weight:600}
+.qdet{padding:24px;display:flex;flex-direction:column}
+.qdet .big{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--rim)}
+.qdet .big img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.qdet .big:hover img{transform:scale(1.03)}
+.qdet .big .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(8,9,12,.7);
+  border:1px solid var(--amber);display:grid;place-items:center}
+.qdet .big .play::after{content:"";margin-left:5px;border-left:18px solid var(--hot);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.qdet h3{font:600 21px/1.3 "Poppins";margin-top:20px}
+.reward{display:flex;gap:22px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.reward div{display:flex;flex-direction:column}
+.reward span{color:var(--muted);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.reward b{font:700 18px/1.3 "Poppins";color:var(--hot)}
+.qdet .btn{margin-top:auto;align-self:flex-start}
+.qdet .gap{height:20px}
 
-/* videos */
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.vid{text-decoration:none;display:block}
-.vid .th{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
-.vid .th img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.vid:hover .th img{transform:scale(1.04)}
-.vid .views{position:absolute;right:10px;bottom:10px;font:600 12px/1 "Poppins";background:rgba(8,9,12,.82);padding:6px 9px;border-radius:7px}
-.vid h3{font:600 15.5px/1.4 "Poppins";margin-top:12px}
-.more{margin-top:30px}
+/* equipment (paper doll) */
+.equip{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:26px;padding:30px;align-items:center}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:8px;border:1px solid transparent;transition:border-color .2s,background .2s}
+.slots.r .slot{grid-template-columns:1fr 56px;text-align:right}
+.slots.r .slot .ic{order:2}
+.slot:hover{border-color:var(--rim);background:rgba(232,150,62,.05)}
+.ic{position:relative;width:56px;height:56px;display:grid;place-items:center;border:1px solid #3a3229;
+  background:radial-gradient(circle at 50% 40%,#1d1f26,#0c0d11 75%);box-shadow:inset 0 0 0 3px #0b0c10,inset 0 0 0 4px rgba(232,150,62,.18)}
+.slot:hover .ic{border-color:var(--amber)}
+.ic img.yt{width:32px;height:auto}
+.ic img.tw{width:23px;height:auto}
+.ic img.dc{width:30px;height:auto}
+.ic .txt{font:700 11.5px/1 "Poppins";letter-spacing:.04em;color:var(--fg)}
+.ic.crew{border-color:rgba(232,150,62,.55)}
+.ic.crew .txt{font:600 26px/1 "Lora",Georgia,serif;color:var(--hot)}
+.slot b{display:block;font:700 16px/1.2 "Poppins"}
+.slot .rar{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.slot.plain{grid-template-columns:1fr!important;padding-left:78px}
+.slots.r .slot.plain{padding-left:8px;padding-right:78px}
+.ic img.av{width:100%;height:100%;object-fit:cover}
+.slot .d{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:4px}
+.doll{position:relative;border:1px solid var(--rim);aspect-ratio:4/3;overflow:hidden;box-shadow:0 0 70px rgba(232,150,62,.1)}
+.doll video,.doll img{width:100%;height:100%;object-fit:cover}
+.doll::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(8,9,12,.75);pointer-events:none}
 
-/* about */
-.about{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-.about .frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;
-  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(232,150,62,.08)}
-.about .frame video,.about .frame img{width:100%;height:100%;object-fit:cover}
-.about p{color:#cfccc4;margin-top:16px;font-size:16.5px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.fact{padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
-.fact b{display:block;font:700 22px/1.1 "Poppins";color:var(--hot)}
-.fact span{color:var(--muted);font-size:13px}
-@media (max-width:860px){.about{grid-template-columns:1fr;gap:34px}}
+/* schedule + business */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.body{padding:24px 26px 26px}
+.sched{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:4px}
+.sched div{padding:14px 14px;border-right:1px solid var(--line)}
+.sched div:last-child{border-right:0}
+.sched span{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sched b{display:block;font:700 16px/1.3 "Poppins";margin-top:4px}
+.local{color:#cfccc4;margin-top:16px;font-size:15px;min-height:24px}
+.local b{color:var(--hot)}
+.body p{color:#cfccc4;font-size:15.5px}
+.body .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.mail{display:inline-flex;align-items:center;height:50px;padding:0 18px;border:1px solid var(--amber);color:var(--hot);font:600 15px/1 "Poppins";background:rgba(232,150,62,.06);transition:background .2s}
+.mail:hover{background:rgba(232,150,62,.14)}
+.item{display:flex;gap:16px;align-items:flex-start;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.item .ic{width:60px;height:60px;flex:none}
+.item .ic .txt{font-size:12px}
+.item b{font:700 16px/1.2 "Poppins"}
+.item .tag{display:inline-block;margin-left:8px;font:600 11px/1 "Poppins";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 6px;vertical-align:2px}
+.item p{margin-top:6px;font-size:14.5px}
+.item a.xl{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:9px 14px;vertical-align:middle;transition:transform .2s}
+.item a.xl:hover{transform:translateY(-1px)}
+.item a.xl img{height:22px;width:auto;display:block}
+.item a.lnk{display:inline-block;margin-top:10px;color:var(--hot);font:600 14.5px "Poppins";border-bottom:1px solid rgba(248,189,118,.4)}
 
-/* schedule strip */
-.strip{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 30px;border-radius:20px;
-  background:radial-gradient(600px 200px at 0% 0%,rgba(232,150,62,.12),transparent 70%),linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line)}
-.strip h3{font:700 22px/1.2 "Poppins";text-transform:uppercase}
-.strip p{color:var(--muted);margin-top:4px}
+footer{padding:44px 0 54px;border-top:1px solid var(--rim);background:rgba(8,9,12,.92);color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:flex-start}
+footer .note{max-width:540px;margin-top:8px;font-size:12.5px;color:#6f675e}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a:hover{color:var(--fg)}
 
-/* work */
-.work{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
-.box{padding:30px;border-radius:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line)}
-.box h3{font:700 20px/1.2 "Poppins";text-transform:uppercase;margin-top:10px}
-.box p{color:#cfccc4;margin-top:12px}
-.box .mail{display:inline-block;margin-top:18px;font:600 16px "Poppins";color:var(--hot);text-decoration:none;border-bottom:1px solid rgba(248,189,118,.35)}
-.box .small{color:var(--muted);font-size:13px;margin-top:14px}
-@media (max-width:860px){.work{grid-template-columns:1fr}}
-
-/* cta */
-.cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:34px;border-radius:24px;border:1px solid rgba(232,150,62,.3);
-  background:radial-gradient(500px 220px at 100% 100%,rgba(111,138,166,.12),transparent 70%),radial-gradient(500px 220px at 0% 0%,rgba(232,150,62,.14),transparent 70%),var(--panel)}
-.cta > img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 2px var(--amber),0 0 24px rgba(232,150,62,.4)}
-.cta .t{flex:1;min-width:220px}
-.cta .t b{font:600 26px/1.2 "Lora",Georgia,serif}
-.cta .t p{color:var(--muted);margin-top:4px}
-
-footer{padding-block:50px 60px;border-top:1px solid var(--line);margin-top:90px;color:var(--muted);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{color:var(--muted);text-decoration:none;margin-right:16px}
-footer a:hover{color:var(--fg)}
-footer .note{max-width:520px;margin-top:8px;font-size:12.5px;color:#6f675e}
-
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .qlog{grid-template-columns:1fr}
+  .qlist{border-right:0}
+  .qdet{display:none}
+  .equip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .doll{grid-column:1/-1;order:-1}
+  .slots.r .slot{grid-template-columns:56px 1fr;text-align:left}
+  .slots.r .slot .ic{order:0}
+  .duo{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .bar{height:72px}
+  .brand .av,.brand .av img{width:48px;height:48px}
+  .brand{gap:11px}
+  .wm{font-size:28px}
+  .wm small{display:none}
+  .icons{gap:6px}
+  .ib{width:44px;height:44px}
+  .ib img.yt{width:26px}.ib img.tw{width:21px}.ib img.dc{width:24px}
+  .ib .tip,.sub,.livepill,.ib.xs{display:none!important}
+  .hero{align-items:flex-end;padding:56svh 0 40px}
+  .world video,.world img{object-position:74% 30%}
+  .shade{background:linear-gradient(0deg,rgba(8,9,12,.95) 0%,rgba(8,9,12,.6) 45%,rgba(8,9,12,.1) 75%)}
+  .np{padding:22px 18px 18px;gap:16px}
+  .np .ring,.np .ring img{width:80px;height:80px}
+  .intro{padding:0 18px 18px;font-size:15px}
+  .attr{padding:11px 18px;flex-direction:column;align-items:flex-start;gap:2px}
+  .attr dd{text-align:left}
+  .stats{padding:18px 18px 4px}
+  .actions{padding:20px 18px 22px}
+  .actions .btn{flex:1 1 auto}
+  .off{flex-wrap:wrap;padding:12px 16px;row-gap:8px}
+  .off div{flex:1 1 calc(100% - 40px)}
+  .flw{margin-left:23px}
+  .on{padding:16px 16px 18px}
+  .modal{padding:10px}
+  section{padding-block:44px}
+  .tbar{padding:12px 16px}
+  .tbar .aside.hide{display:none}
+  .tbar h2 .sub2{display:none}
+  .tbar a.aside{white-space:nowrap}
+  .np .title{font-size:13px;white-space:nowrap}
+  .np h1{font-size:44px}
+  .q{grid-template-columns:96px 1fr;gap:12px;padding:12px 14px}
+  .q .n{display:none}
+  .equip{grid-template-columns:1fr;padding:18px}
+  .slot{padding:6px}
+  .equip{grid-template-columns:minmax(0,1fr)}
+  .slot.plain,.slots.r .slot.plain{padding-left:78px;padding-right:8px}
+  .body{padding:20px 18px 22px}
+  .sched{grid-template-columns:1fr}
+  .sched div{border-right:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+  .sched div:last-child{border-bottom:0}
+  .sched b{margin-top:0}
+  .mail{font-size:14px}
+}
+@media (max-width:370px){.wm{font-size:24px}.ib{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}*{animation:none!important;transition:none!important}.world video{display:none}}
 </style>
 </head>
 <body>
 
+<div class="world" aria-hidden="true">
+  <img src="/assets/hero.jpg" alt="">
+  <video autoplay muted loop playsinline preload="auto" poster="/assets/hero.jpg"><source src="/assets/hero.mp4" type="video/mp4"></video>
+</div>
+<div class="shade" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="dim" id="dim" aria-hidden="true"></div>
+
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/assets/avatar.webp" alt="notXeon avatar" width="38" height="38"><span class="wm">notXeon</span></a>
-    <nav class="nav">
-      <a href="#guides">Guides</a>
-      <a href="#about">About</a>
-      <a href="#links">Links</a>
-      <a href="#work">Work with me</a>
+    <a class="brand" href="#top">
+      <span class="av"><img src="/assets/avatar.webp" alt="notXeon avatar" width="54" height="54"></span>
+      <span class="wm">notXeon</span>
+    </a>
+    <nav class="icons" aria-label="Platforms">
+      <a class="ib" href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener" aria-label="YouTube"><img class="yt" src="/assets/yt.png" alt=""><span class="tip">YouTube</span></a>
+      <a class="ib" href="https://twitch.tv/notxeon" target="_blank" rel="noopener" aria-label="Twitch"><i class="ibdot"></i><img class="tw" src="/assets/twitch.png" alt=""><span class="tip">Twitch</span></a>
+      <a class="ib" href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener" aria-label="Discord"><img class="dc" src="/assets/discord-blurple.svg" alt=""><span class="tip">Discord</span></a>
+      <a class="ib xs" href="https://www.tiktok.com/@notxeontv" target="_blank" rel="noopener" aria-label="TikTok"><img class="tt" src="/assets/tiktok.png" alt=""><span class="tip">TikTok</span></a>
+      <a class="ib xs" href="https://x.com/notXeonTV" target="_blank" rel="noopener" aria-label="X"><img class="xx" src="/assets/x-white.svg" alt=""><span class="tip">X</span></a>
+      <a class="sub" href="https://www.youtube.com/@notXeonTV?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" style="padding:0">
-    <img class="poster" src="/assets/hero.jpg" alt="" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" poster="/assets/hero.jpg" aria-hidden="true">
-      <source src="/assets/hero.mp4" type="video/mp4">
-    </video>
+  <!-- character sheet -->
+  <section class="hero">
     <div class="wrap">
-      <div class="kicker">Gameplay · Guides · Highlights</div>
-      <h1>notXeon</h1>
-      <p class="lead">I'm Xeon. I play MMOs and extraction games, right now Aion 2 as a Chanter. I make the guides I wish I had, and I stream most mornings.</p>
-      <a class="live" id="live" href="https://twitch.tv/notxeon" target="_blank" rel="noopener"><i></i>Live on Twitch now</a>
-      <div class="btns">
-        <a class="btn yt" href="https://www.youtube.com/@notXeonTV?sub_confirmation=1" target="_blank" rel="noopener"><img src="/assets/yt.png" alt="">YouTube</a>
-        <a class="btn tw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Twitch</a>
-        <a class="btn ghost" href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener">Join the Discord</a>
+      <div class="status hud reveal" id="status">
+        <div class="off">
+          <i class="gdot"></i>
+          <div><b>Offline right now</b><span>Usually live around 9am GMT+8, most days.</span></div>
+          <a class="flw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Follow on Twitch</a>
+        </div>
+        <div class="on">
+          <div class="lhead"><i class="dot"></i><b>Live now</b><img src="/assets/twitch.png" alt="" class="lt"></div>
+          <p class="ltitle" id="ltitle"></p>
+          <div class="lbtns">
+            <button class="btn tw" id="watch" type="button">Watch here</button>
+            <a class="lopen" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Open on Twitch</a>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="scroll" aria-hidden="true"></div>
-  </section>
-
-  <section id="links">
-    <div class="wrap">
-      <div class="head reveal"><div class="kicker">Find me</div><h2>Everywhere I post</h2><div class="rule"></div></div>
-      <div class="grid">
-        <a class="card reveal" style="--c:var(--yt)" href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener">
-          <div class="top"><div class="mark" style="background:#16171c;border:1px solid #333"><img src="/assets/yt.png" alt=""></div><div class="go">→</div></div>
-          <b>YouTube</b><span>Guides, PvP and Shorts</span><div class="handle">@notXeonTV</div></a>
-        <a class="card reveal" style="--c:var(--tw)" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">
-          <div class="top"><div class="mark">T</div><div class="go">→</div></div>
-          <b>Twitch</b><span>Live most mornings, ask me anything</span><div class="handle">twitch.tv/notXeon</div></a>
-        <a class="card reveal" style="--c:var(--dc)" href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener">
-          <div class="top"><div class="mark"><img src="/assets/discord.png" alt=""></div><div class="go">→</div></div>
-          <b>Discord</b><span>notXeons Community</span><div class="handle">discord.gg/8M9PDsFNgk</div></a>
-        <a class="card reveal" style="--c:#25f4ee" href="https://www.tiktok.com/@notxeontv" target="_blank" rel="noopener">
-          <div class="top"><div class="mark" style="background:#111;border:1px solid #333">♪</div><div class="go">→</div></div>
-          <b>TikTok</b><span>Every Short I make</span><div class="handle">@notxeontv</div></a>
-        <a class="card reveal" style="--c:#e2e0da" href="https://x.com/notXeonTV" target="_blank" rel="noopener">
-          <div class="top"><div class="mark" style="background:#000;border:1px solid #333">X</div><div class="go">→</div></div>
-          <b>X</b><span>New videos and stream news</span><div class="handle">@notXeonTV</div></a>
-        <a class="card reveal" style="--c:var(--amber)" href="https://www.youtube.com/channel/UCWmxV_Ql25Cbse2So5DyfUQ/join" target="_blank" rel="noopener">
-          <div class="top"><div class="mark">★</div><div class="go">→</div></div>
-          <b>Join the Crew</b><span>YouTube membership, badges and emotes</span><div class="handle">notXeon Crew</div></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="guides" style="padding-top:20px">
-    <div class="wrap">
-      <div class="head reveal"><div class="kicker">Aion 2 Global</div><h2>Most watched guides</h2><div class="rule"></div></div>
-      <div class="vids" id="vids"></div>
-      <div class="more reveal"><a class="btn ghost" href="https://www.youtube.com/@notXeonTV/videos" target="_blank" rel="noopener">All videos →</a></div>
+      <article class="sheet hud reveal">
+        <div class="np">
+          <div class="ring"><img src="/assets/avatar.webp" alt="" width="104" height="104"><b>Creator</b></div>
+          <div>
+            <h1>notXeon</h1>
+            <div class="title">Gameplay <span>·</span> Guides <span>·</span> Highlights</div>
+          </div>
+        </div>
+        <p class="intro">I'm Xeon. I play MMOs and extraction games, PvP first. I make the guides I wish I had and I'm live on Twitch most mornings.</p>
+        <dl class="attrs">
+          <div class="attr"><dt>Plays</dt><dd class="am">MMOs and extraction</dd></div>
+          <div class="attr"><dt>Playstyle</dt><dd class="am">PvP first</dd></div>
+          <div class="attr"><dt>Live</dt><dd>Twitch, most days</dd></div>
+          <div class="attr"><dt>Starts</dt><dd>Around 9am GMT+8</dd></div>
+        </dl>
+        <div class="stats">
+          <div class="stat"><div class="row"><span>Views on YouTube</span><b>3M+</b></div><div class="bar2"><i style="--v:94%"></i></div></div>
+        </div>
+        <div class="actions">
+          <a class="btn yt" href="https://www.youtube.com/@notXeonTV?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+          <a class="btn tw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener"><img src="/assets/twitch.png" alt="">Watch on Twitch</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap about">
-      <div class="frame reveal">
-        <video autoplay muted loop playsinline preload="metadata" poster="/assets/portrait.jpg" aria-hidden="true"><source src="/assets/portrait.mp4" type="video/mp4"></video>
-      </div>
-      <div class="reveal">
-        <div class="kicker">About</div>
-        <h2 style="font:700 clamp(28px,4vw,40px)/1.1 Poppins;text-transform:uppercase;margin-top:12px">A normal player beating whales</h2>
-        <div class="rule"></div>
-        <p>Aion veteran, Chanter main, PvP first. I play on Israphel in the Asia region of Aion 2 Global, Asmodian side.</p>
-        <p>No maxed gear, no wallet warrior stuff. Just the builds, macros and tricks I actually use, so a normal player can keep up.</p>
-        <div class="facts">
-          <div class="fact"><b>3M+</b><span>views on YouTube</span></div>
-          <div class="fact"><b>150K+</b><span>on my top guide</span></div>
-          <div class="fact"><b>Chanter</b><span>main, PvP first</span></div>
+  <!-- quest log -->
+  <section id="guides">
+    <div class="wrap">
+      <div class="hud reveal">
+        <div class="tbar"><h2>Recent videos</h2><a class="aside" href="https://www.youtube.com/@notXeonTV/videos" target="_blank" rel="noopener">All videos</a></div>
+        <div class="qlog">
+          <ol class="qlist" id="qlist"></ol>
+          <div class="qdet" id="qdet">
+            <a class="big" id="qbig" href="#" target="_blank" rel="noopener"><img id="qimg" src="" alt=""><span class="play"></span></a>
+            <h3 id="qtitle"></h3>
+            <div class="reward">
+              <div id="qdatebox"><span>Uploaded</span><b id="qdate"></b></div>
+              <div><span>Views</span><b id="qviews"></b></div>
+            </div>
+            <div class="gap"></div>
+            <a class="btn amber" id="qgo" href="#" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <!-- equipment -->
+  <section id="links" style="padding-top:0">
     <div class="wrap">
-      <div class="strip reveal">
-        <div><div class="kicker">Live</div><h3 style="margin-top:10px">Mornings on Twitch</h3><p>Start around 9am GMT+8, most days. Length varies.</p></div>
-        <a class="btn tw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Follow on Twitch</a>
+      <div class="hud reveal">
+        <div class="tbar"><h2>Links</h2></div>
+        <div class="equip">
+          <div class="slots">
+            <a class="slot" href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener">
+              <span class="ic"><img class="yt" src="/assets/yt.png" alt=""></span>
+              <span><b>YouTube</b><span class="rar" style="color:#ff5470">@notXeonTV</span></span></a>
+            <a class="slot" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">
+              <span class="ic"><img class="tw" src="/assets/twitch.png" alt=""></span>
+              <span><b>Twitch</b><span class="rar" style="color:#b48cff">twitch.tv/notXeon</span></span></a>
+            <a class="slot" href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener">
+              <span class="ic"><img class="dc" src="/assets/discord-blurple.svg" alt=""></span>
+              <span><b>Discord</b><span class="rar" style="color:#8f98ff">notXeons Community</span></span></a>
+          </div>
+          <div class="doll">
+            <video autoplay muted loop playsinline preload="metadata" poster="/assets/portrait.jpg" aria-hidden="true"><source src="/assets/portrait.mp4" type="video/mp4"></video>
+          </div>
+          <div class="slots r">
+            <a class="slot" href="https://www.youtube.com/channel/UCWmxV_Ql25Cbse2So5DyfUQ/join" target="_blank" rel="noopener">
+              <span class="ic crew"><img class="av" src="/assets/avatar.webp" alt=""></span>
+              <span><b>Join the Crew</b><span class="rar" style="color:var(--hot)">notXeon Crew</span></span></a>
+            <a class="slot" href="https://www.tiktok.com/@notxeontv" target="_blank" rel="noopener">
+              <span class="ic"><img class="tt" src="/assets/tiktok.png" alt=""></span>
+              <span><b>TikTok</b><span class="rar" style="color:var(--steel)">@notxeontv</span></span></a>
+            <a class="slot" href="https://x.com/notXeonTV" target="_blank" rel="noopener">
+              <span class="ic"><img class="xx" src="/assets/x-white.svg" alt=""></span>
+              <span><b>X</b><span class="rar" style="color:var(--steel)">@notXeonTV</span></span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- schedule + business -->
   <section id="work" style="padding-top:0">
-    <div class="wrap">
-      <div class="head reveal"><div class="kicker">Business</div><h2>Work with me</h2><div class="rule"></div></div>
-      <div class="work">
-        <div class="box reveal">
-          <div class="kicker">Sponsorships</div>
-          <h3>Brand deals and collabs</h3>
-          <p>Gaming gear, tools, games and anything my viewers would actually use. Video segments, stream placements and Shorts. Send me a message and I'll get back to you.</p>
-          <a class="mail" id="mail" href="#">Email me</a>
-        </div>
-        <div class="box reveal">
-          <div class="kicker">What I use</div>
-          <h3>ExitLag</h3>
-          <p>Less lag in Aion 2. My link gives you a discount on quarterly and yearly plans.</p>
-          <a class="btn ghost" style="margin-top:18px" href="https://www.exitlag.com/refer/10355903" target="_blank" rel="noopener sponsored">Get ExitLag</a>
-          <div class="small">Affiliate link, I get a small cut at no extra cost to you.</div>
+    <div class="wrap duo">
+      <div class="hud reveal">
+        <div class="tbar"><h2>Live on Twitch</h2></div>
+        <div class="body">
+          <div class="sched">
+            <div><span>Start</span><b>Around 9am GMT+8</b></div>
+            <div><span>Days</span><b>Most days</b></div>
+            <div><span>Length</span><b>Varies</b></div>
+          </div>
+          <p class="local" id="local"></p>
+          <div class="row"><a class="btn tw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener"><img src="/assets/twitch.png" alt="">Follow on Twitch</a></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section style="padding-block:0">
-    <div class="wrap">
-      <div class="cta reveal">
-        <img src="/assets/avatar.webp" alt="notXeon">
-        <div class="t"><b>See you in chat.</b><p>Guides on YouTube, live on Twitch most mornings.</p></div>
-        <div class="btns" style="margin-top:0">
-          <a class="btn yt" href="https://www.youtube.com/@notXeonTV?sub_confirmation=1" target="_blank" rel="noopener"><img src="/assets/yt.png" alt="">Subscribe</a>
-          <a class="btn tw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Twitch</a>
-          <a class="btn dc" href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener"><img src="/assets/discord.png" alt="">Discord</a>
+      <div class="hud reveal">
+        <div class="tbar"><h2>Business inquiries</h2></div>
+        <div class="body">
+          <p>Got a game launching or a product for gamers? Hit me up and we can work together.</p>
+          <div class="row"><a class="mail" id="mail" href="#">Email me</a></div>
+          <div class="item">
+            <div>
+              <a class="xl" href="https://www.exitlag.com/refer/10355903" target="_blank" rel="noopener sponsored" aria-label="ExitLag"><img src="/assets/exitlag.png" alt="ExitLag" width="440" height="99"></a><span class="tag">Affiliate link</span>
+              <p>Less lag in online games. What I use. I get a small cut at no extra cost to you.</p>
+              <a class="lnk" href="https://www.exitlag.com/refer/10355903" target="_blank" rel="noopener sponsored">Get ExitLag</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -292,40 +498,113 @@ footer .note{max-width:520px;margin-top:8px;font-size:12.5px;color:#6f675e}
   <div class="wrap">
     <div>
       <div>© 2026 notXeon</div>
-      <div class="note">Fan made and unofficial. AION 2 and its names belong to NCSOFT. Not affiliated with or endorsed by NCSOFT.</div>
+      <div class="note">Fan made. Game names and images belong to their owners.</div>
     </div>
-    <div><a href="/privacy.html">Privacy</a><a href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener">YouTube</a><a href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Twitch</a></div>
+    <nav><a href="/privacy.html">Privacy</a><a href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener">YouTube</a><a href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Twitch</a><a href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener">Discord</a></nav>
   </div>
 </footer>
 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Twitch stream">
+  <div class="mbox hud">
+    <div class="mtop"><b><i class="dot"></i>Live on Twitch</b><button class="mclose" id="mclose" type="button" aria-label="Close">×</button></div>
+    <div class="mframe" id="mframe"></div>
+  </div>
+</div>
+
 <script>
 // most watched guides (views read from the YouTube API, refreshed by build.py)
-const VIDS = /*VIDS*/[{"id": "xwFPk1E82XI", "t": "The ONLY Aion2 Macro Guide You'll Ever Need (Chanter)", "views": 152521}, {"id": "enxMRSkU8Qg", "t": "The ONLY 2500+ Chanter Guide You'll Ever Need", "views": 128000}, {"id": "PCRoHYNdXtc", "t": "The ONLY Alt Guide You'll Ever Need", "views": 94012}, {"id": "ymY0autbsMI", "t": "The ONLY Shop Priority Guide You'll Ever Need (+ Alts)", "views": 91352}, {"id": "aqv5kWXqtIw", "t": "The ONLY Early Game Chanter Skill Guide You'll Ever Need", "views": 88290}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 86496}]/*END*/;
+const VIDS = /*VIDS*/[{"id": "n5kwq_W-Hn4", "t": "The ONLY AION2 Damage Guide You'll Ever Need", "views": 18203, "date": "2026-12-08"}, {"id": "dQ7mnVqF3G8", "t": "The ONLY Status Effect Guide You'll Ever Need", "views": 18931, "date": "2026-12-02"}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 86527, "date": "2026-11-22"}, {"id": "ZSe01hGEVUk", "t": "Chanter Will Get NERFED Hard in Season 2", "views": 27980, "date": "2026-11-18"}, {"id": "ymY0autbsMI", "t": "The ONLY Shop Priority Guide You'll Ever Need (+ Alts)", "views": 91352, "date": "2026-11-14"}, {"id": "b0Lt6Nc2phk", "t": "The ONLY ENDGAME Chanter PVP STAT Guide You'll Ever Need", "views": 32017, "date": "2026-11-01"}]/*END*/;
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? Math.floor(n/1e3) + "K" : String(n);
-document.getElementById("vids").innerHTML = VIDS.map(v =>
-  `<a class="vid reveal" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
-     <div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><div class="views">${fmt(v.views)} views</div></div>
-     <h3></h3></a>`).join("");
-document.querySelectorAll("#vids h3").forEach((h, i) => h.textContent = VIDS[i].t);
+// "3 days ago" style upload age, empty when the build gave no date
+const ago = d => { const t = Date.parse(d); if (!d || isNaN(t)) return "";
+  const days = Math.floor((Date.now() - t) / 864e5);
+  if (days < 1) return "Today"; if (days < 2) return "Yesterday"; if (days < 14) return days + " days ago";
+  if (days < 60) return Math.floor(days / 7) + " weeks ago";
+  return new Date(t).toLocaleDateString([], {month: "short", day: "numeric", year: "numeric"}); };
+const url = id => "https://www.youtube.com/watch?v=" + id;
+
+// quest log: list on the left, selected quest on the right
+const ql = document.getElementById("qlist");
+ql.innerHTML = VIDS.map((v, i) =>
+  `<li><a class="q${i ? "" : " sel"}" data-i="${i}" href="${url(v.id)}" target="_blank" rel="noopener">
+     <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""></span>
+     <span><h4></h4><div class="meta"></div></span></a></li>`).join("");
+ql.querySelectorAll("h4").forEach((h, i) => h.textContent = VIDS[i].t);
+ql.querySelectorAll(".meta").forEach((m, i) => m.textContent = [ago(VIDS[i].date), VIDS[i].views ? fmt(VIDS[i].views) + " views" : ""].filter(Boolean).join("  ·  "));
+const pick = i => {
+  const v = VIDS[i];
+  ql.querySelectorAll(".q").forEach(q => q.classList.toggle("sel", +q.dataset.i === i));
+  document.getElementById("qimg").src = "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg";
+  document.getElementById("qtitle").textContent = v.t;
+  document.getElementById("qviews").textContent = v.views ? fmt(v.views) : "";
+  document.getElementById("qdate").textContent = ago(v.date);
+  document.getElementById("qdatebox").style.display = ago(v.date) ? "" : "none";
+  document.getElementById("qbig").href = document.getElementById("qgo").href = url(v.id);
+};
+ql.querySelectorAll(".q").forEach(q => {
+  const i = +q.dataset.i;
+  q.addEventListener("mouseenter", () => pick(i));
+  q.addEventListener("focus", () => pick(i));
+});
+pick(0);
+
+// stream start in the visitor's own time (9am GMT+8 = 01:00 UTC)
+try {
+  const d = new Date(); d.setUTCHours(1, 0, 0, 0);
+  const t = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+  document.getElementById("local").innerHTML = "That's around <b></b> where you are.";
+  document.querySelector("#local b").textContent = t;
+} catch (e) {}
 
 // email assembled in the browser so simple scrapers miss it
 const m = ["xeon1866", "gmail.com"].join("@");
 const mail = document.getElementById("mail");
 mail.href = "mailto:" + m + "?subject=Business%20inquiry"; mail.textContent = m;
 
-// top bar turns solid after the hero
-const bar = document.getElementById("bar");
-const onScroll = () => bar.classList.toggle("solid", scrollY > 60);
+// top bar turns solid and the world dims as you scroll
+const bar = document.getElementById("bar"), dim = document.getElementById("dim");
+const onScroll = () => {
+  bar.classList.toggle("solid", scrollY > 40);
+  dim.style.opacity = Math.min(1, scrollY / (innerHeight * .9)).toFixed(3);
+};
 addEventListener("scroll", onScroll, {passive: true}); onScroll();
 
 // fade in on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .08});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-// live badge
-fetch("https://decapi.me/twitch/uptime/notxeon").then(r => r.text()).then(t => {
-  if (t && !/offline|error|not found/i.test(t)) document.getElementById("live").classList.add("on");
-}).catch(() => {});
+// live status: decapi uptime check, re checked every 2 minutes. ?live=1 or ?live=0 forces a state for testing
+const force = new URLSearchParams(location.search).get("live");
+const setLive = (on, title) => {
+  document.body.classList.toggle("is-live", on);
+  if (on) document.getElementById("ltitle").textContent = (title || "").trim().slice(0, 160);
+};
+const checkLive = () => {
+  if (force === "1") return setLive(true, "Test stream title");
+  if (force === "0") return setLive(false);
+  fetch("https://decapi.me/twitch/uptime/notxeon").then(r => r.text()).then(t => {
+    const on = !!t && !/offline|error|not found/i.test(t);
+    if (!on) return setLive(false);
+    fetch("https://decapi.me/twitch/title/notxeon").then(r => r.text())
+      .then(tt => setLive(true, /error|not found/i.test(tt) ? "" : tt)).catch(() => setLive(true, ""));
+  }).catch(() => setLive(false));
+};
+checkLive(); setInterval(checkLive, 120000);
+
+// embedded player: the iframe exists only while the modal is open
+const modal = document.getElementById("modal"), mframe = document.getElementById("mframe");
+const openPlayer = () => {
+  const f = document.createElement("iframe");
+  f.src = "https://player.twitch.tv/?channel=notxeon&parent=notxeon.com&parent=www.notxeon.com&muted=false&autoplay=true";
+  f.allowFullscreen = true; f.setAttribute("allow", "autoplay; fullscreen"); f.title = "notXeon on Twitch";
+  mframe.appendChild(f); modal.classList.add("open"); document.body.style.overflow = "hidden";
+  document.getElementById("mclose").focus();
+};
+const closePlayer = () => { modal.classList.remove("open"); mframe.innerHTML = ""; document.body.style.overflow = ""; };
+document.getElementById("watch").addEventListener("click", openPlayer);
+document.getElementById("mclose").addEventListener("click", closePlayer);
+modal.addEventListener("click", e => { if (e.target === modal) closePlayer(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closePlayer(); });
 </script>
 </body>
 </html>
