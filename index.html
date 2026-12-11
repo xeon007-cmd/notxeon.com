@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>notXeon | Gameplay, guides and highlights</title>
-<meta name="description" content="notXeon plays MMOs and extraction games. Guides on YouTube, live on Twitch most mornings.">
+<meta name="description" content="notXeon plays MMOs and extraction games. Guides on YouTube, live on Twitch weekday mornings.">
 <link rel="canonical" href="https://notxeon.com/">
 <meta property="og:url" content="https://notxeon.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="notXeon">
-<meta property="og:description" content="Gameplay, guides and highlights. Live on Twitch most mornings.">
+<meta property="og:description" content="Gameplay, guides and highlights. Live on Twitch weekday mornings.">
 <meta property="og:image" content="https://notxeon.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@notXeonTV">
@@ -365,7 +365,7 @@ footer nav a:hover{color:var(--fg)}
       <div class="status hud reveal" id="status">
         <div class="off">
           <i class="gdot"></i>
-          <div><b>Offline right now</b><span>Usually live around 9am GMT+8, most days.</span></div>
+          <div><b>Offline right now</b><span>Live weekdays around 9 AM GMT+8.</span></div>
           <a class="flw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Follow on Twitch</a>
         </div>
         <div class="on">
@@ -385,12 +385,12 @@ footer nav a:hover{color:var(--fg)}
             <div class="title">Gameplay <span>·</span> Guides <span>·</span> Highlights</div>
           </div>
         </div>
-        <p class="intro">I'm Xeon. I play MMOs and extraction games, PvP first. I make the guides I wish I had and I'm live on Twitch most mornings.</p>
+        <p class="intro">I'm Xeon. I play MMOs and extraction games, PvP first. I make the guides I wish I had and I'm live on Twitch weekday mornings.</p>
         <dl class="attrs">
           <div class="attr"><dt>Plays</dt><dd class="am">MMOs and extraction</dd></div>
           <div class="attr"><dt>Playstyle</dt><dd class="am">PvP first</dd></div>
-          <div class="attr"><dt>Live</dt><dd>Twitch, most days</dd></div>
-          <div class="attr"><dt>Starts</dt><dd>Around 9am GMT+8</dd></div>
+          <div class="attr"><dt>Live</dt><dd>Twitch, weekdays</dd></div>
+          <div class="attr"><dt>Starts</dt><dd>9 AM GMT+8</dd></div>
         </dl>
         <div class="stats">
           <div class="stat"><div class="row"><span>Views on YouTube</span><b>3M+</b></div><div class="bar2"><i style="--v:94%"></i></div></div>
@@ -468,8 +468,8 @@ footer nav a:hover{color:var(--fg)}
         <div class="tbar"><h2>Live on Twitch</h2></div>
         <div class="body">
           <div class="sched">
-            <div><span>Start</span><b>Around 9am GMT+8</b></div>
-            <div><span>Days</span><b>Most days</b></div>
+            <div><span>Start</span><b>9 AM GMT+8</b></div>
+            <div><span>Days</span><b>Weekdays</b></div>
             <div><span>Length</span><b>Varies</b></div>
           </div>
           <p class="local" id="local"></p>
@@ -552,7 +552,12 @@ pick(0);
 try {
   const d = new Date(); d.setUTCHours(1, 0, 0, 0);
   const t = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
-  document.getElementById("local").innerHTML = "That's around <b></b> where you are.";
+  // 9 AM GMT+8 falls on another calendar day in some time zones (the Americas: the evening before)
+  const sg = new Date(d.getTime() + 8 * 3600e3);
+  const sgKey = sg.getUTCFullYear() * 1e4 + (sg.getUTCMonth() + 1) * 100 + sg.getUTCDate();
+  const loKey = d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate();
+  const shift = loKey < sgKey ? ", the evening before" : loKey > sgKey ? ", the day after" : "";
+  document.getElementById("local").innerHTML = "That's <b></b> your time" + shift + ".";
   document.querySelector("#local b").textContent = t;
 } catch (e) {}
 
