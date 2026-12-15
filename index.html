@@ -365,7 +365,7 @@ footer nav a:hover{color:var(--fg)}
       <div class="status hud reveal" id="status">
         <div class="off">
           <i class="gdot"></i>
-          <div><b>Offline right now</b><span>Live weekdays around 9 AM GMT+8.</span></div>
+          <div><b>Offline right now</b><span>Live weekdays around 9 AM CET.</span></div>
           <a class="flw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Follow on Twitch</a>
         </div>
         <div class="on">
@@ -390,7 +390,7 @@ footer nav a:hover{color:var(--fg)}
           <div class="attr"><dt>Plays</dt><dd class="am">MMOs and extraction</dd></div>
           <div class="attr"><dt>Playstyle</dt><dd class="am">PvP first</dd></div>
           <div class="attr"><dt>Live</dt><dd>Twitch, weekdays</dd></div>
-          <div class="attr"><dt>Starts</dt><dd>9 AM GMT+8</dd></div>
+          <div class="attr"><dt>Starts</dt><dd>9 AM CET</dd></div>
         </dl>
         <div class="stats">
           <div class="stat"><div class="row"><span>Views on YouTube</span><b>3M+</b></div><div class="bar2"><i style="--v:94%"></i></div></div>
@@ -468,7 +468,7 @@ footer nav a:hover{color:var(--fg)}
         <div class="tbar"><h2>Live on Twitch</h2></div>
         <div class="body">
           <div class="sched">
-            <div><span>Start</span><b>9 AM GMT+8</b></div>
+            <div><span>Start</span><b>9 AM CET</b></div>
             <div><span>Days</span><b>Weekdays</b></div>
             <div><span>Length</span><b>6 to 10 hours</b></div>
           </div>
@@ -513,7 +513,7 @@ footer nav a:hover{color:var(--fg)}
 
 <script>
 // most watched guides (views read from the YouTube API, refreshed by build.py)
-const VIDS = /*VIDS*/[{"id": "n5kwq_W-Hn4", "t": "The ONLY AION2 Damage Guide You'll Ever Need", "views": 18203, "date": "2026-12-08"}, {"id": "dQ7mnVqF3G8", "t": "The ONLY Status Effect Guide You'll Ever Need", "views": 18931, "date": "2026-12-02"}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 86527, "date": "2026-11-22"}, {"id": "ZSe01hGEVUk", "t": "Chanter Will Get NERFED Hard in Season 2", "views": 27980, "date": "2026-11-18"}, {"id": "ymY0autbsMI", "t": "The ONLY Shop Priority Guide You'll Ever Need (+ Alts)", "views": 91352, "date": "2026-11-14"}, {"id": "b0Lt6Nc2phk", "t": "The ONLY ENDGAME Chanter PVP STAT Guide You'll Ever Need", "views": 32017, "date": "2026-11-01"}]/*END*/;
+const VIDS = /*VIDS*/[{"id": "gWZxRp2S98o", "t": "The ONLY Season 2 Arcana and Transcendence Guide You'll Ever Need", "views": 31993, "date": "2026-12-13"}, {"id": "sGljxHZzmcg", "t": "They Cancelled the Season 2 Stream and Dropped This Instead", "views": 16824, "date": "2026-12-11"}, {"id": "n5kwq_W-Hn4", "t": "The ONLY AION2 Damage Guide You'll Ever Need", "views": 35848, "date": "2026-12-08"}, {"id": "dQ7mnVqF3G8", "t": "Why I Win 9 out of 10 PvP Fights in AION 2", "views": 22650, "date": "2026-12-02"}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 88895, "date": "2026-11-22"}, {"id": "ZSe01hGEVUk", "t": "Chanter Will Get NERFED Hard in Season 2", "views": 30040, "date": "2026-11-18"}]/*END*/;
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? Math.floor(n/1e3) + "K" : String(n);
 // "3 days ago" style upload age, empty when the build gave no date
 const ago = d => { const t = Date.parse(d); if (!d || isNaN(t)) return "";
@@ -548,15 +548,17 @@ ql.querySelectorAll(".q").forEach(q => {
 });
 pick(0);
 
-// stream start in the visitor's own time (9am GMT+8 = 01:00 UTC)
+// stream start in the visitor's own time (9 AM German time, CET in winter, CEST in summer)
 try {
-  const d = new Date(); d.setUTCHours(1, 0, 0, 0);
+  const bp = dt => Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: "Europe/Berlin", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23"}).formatToParts(dt).map(p => [p.type, p.value]));
+  const b = bp(new Date());
+  let d = new Date(Date.UTC(+b.year, +b.month - 1, +b.day, 9));
+  d = new Date(d.getTime() - (+bp(d).hour - 9) * 3600e3);
   const t = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
-  // 9 AM GMT+8 falls on another calendar day in some time zones (the Americas: the evening before)
-  const sg = new Date(d.getTime() + 8 * 3600e3);
-  const sgKey = sg.getUTCFullYear() * 1e4 + (sg.getUTCMonth() + 1) * 100 + sg.getUTCDate();
+  // 9 AM in Germany falls on another calendar day in some time zones (the Americas: the night before)
+  const de = bp(d), deKey = +de.year * 1e4 + +de.month * 100 + +de.day;
   const loKey = d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate();
-  const shift = loKey < sgKey ? ", the evening before" : loKey > sgKey ? ", the day after" : "";
+  const shift = loKey < deKey ? ", the night before" : loKey > deKey ? ", the day after" : "";
   document.getElementById("local").innerHTML = "That's <b></b> your time" + shift + ".";
   document.querySelector("#local b").textContent = t;
 } catch (e) {}
