@@ -96,9 +96,6 @@ img,video{display:block;max-width:100%}
 .ib .tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 "Poppins";
   padding:7px 10px;background:var(--panel2);border:1px solid var(--rim);opacity:0;pointer-events:none;transition:opacity .2s}
 .ib:hover .tip,.ib:focus-visible .tip{opacity:1}
-.sub{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px;background:var(--yt);color:#fff;font:700 14.5px/1 "Poppins";margin-left:6px;transition:filter .2s}
-.sub:hover{filter:brightness(1.1)}
-.sub::before{content:"";width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
 .ibdot{display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 2px var(--bg),0 0 10px #ff3b3b;animation:pulse 2s ease-in-out infinite}
 body.is-live .ibdot{display:block}
 .dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:pulse 2.4s ease-in-out infinite}
@@ -299,7 +296,7 @@ footer nav a:hover{color:var(--fg)}
   .icons{gap:6px}
   .ib{width:44px;height:44px}
   .ib img.yt{width:26px}.ib img.tw{width:21px}.ib img.dc{width:24px}
-  .ib .tip,.sub,.livepill,.ib.xs{display:none!important}
+  .ib .tip,.livepill,.ib.xs{display:none!important}
   .hero{align-items:flex-end;padding:56svh 0 40px}
   .world video,.world img{object-position:74% 30%}
   .shade{background:linear-gradient(0deg,rgba(8,9,12,.95) 0%,rgba(8,9,12,.6) 45%,rgba(8,9,12,.1) 75%)}
@@ -362,7 +359,6 @@ footer nav a:hover{color:var(--fg)}
       <a class="ib" href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener" aria-label="Discord"><img class="dc" src="/assets/discord-blurple.svg" alt=""><span class="tip">Discord</span></a>
       <a class="ib xs" href="https://www.tiktok.com/@notxeontv" target="_blank" rel="noopener" aria-label="TikTok"><img class="tt" src="/assets/tiktok.png" alt=""><span class="tip">TikTok</span></a>
       <a class="ib xs" href="https://x.com/notXeonTV" target="_blank" rel="noopener" aria-label="X"><img class="xx" src="/assets/x-white.svg" alt=""><span class="tip">X</span></a>
-      <a class="sub" href="https://www.youtube.com/@notXeonTV?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
     </nav>
   </div>
 </header>
