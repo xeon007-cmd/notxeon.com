@@ -440,6 +440,8 @@ footer nav a:hover{color:var(--fg)}
             <span><b>Class Changes</b><span class="g">AION 2</span></span><span class="go">Open</span></a>
           <a class="tool" href="/tools/heroic-amplification/">
             <span><b>Heroic Amplification Calculator</b><span class="g">AION 2</span></span><span class="go">Open</span></a>
+          <a class="tool" href="/tools/buff-icons/">
+            <span><b>Buff Icons</b><span class="g">AION 2</span></span><span class="go">Open</span></a>
         </div>
       </div>
     </div>
@@ -533,7 +535,7 @@ footer nav a:hover{color:var(--fg)}
 
 <script>
 // most watched guides (views read from the YouTube API, refreshed by build.py)
-const VIDS = /*VIDS*/[{"id": "wk0KVnIisAM", "t": "My First Thoughts and Plans About Chanter in Season 2", "views": 44278, "date": "2026-12-18"}, {"id": "sGljxHZzmcg", "t": "They Cancelled the Season 2 Stream and Dropped This Instead", "views": 17496, "date": "2026-12-11"}, {"id": "n5kwq_W-Hn4", "t": "The ONLY AION2 Damage Guide You'll Ever Need", "views": 38326, "date": "2026-12-08"}, {"id": "dQ7mnVqF3G8", "t": "Why I Win 9 out of 10 PvP Fights in AION 2", "views": 23315, "date": "2026-12-02"}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 89603, "date": "2026-11-22"}, {"id": "ZSe01hGEVUk", "t": "Chanter Will Get NERFED Hard in Season 2", "views": 33508, "date": "2026-11-18"}]/*END*/;
+const VIDS = /*VIDS*/[{"id": "wk0KVnIisAM", "t": "My First Thoughts and Plans About Chanter in Season 2", "views": 44464, "date": "2026-12-18"}, {"id": "sGljxHZzmcg", "t": "They Cancelled the Season 2 Stream and Dropped This Instead", "views": 17510, "date": "2026-12-11"}, {"id": "n5kwq_W-Hn4", "t": "The ONLY AION2 Damage Guide You'll Ever Need", "views": 38362, "date": "2026-12-08"}, {"id": "dQ7mnVqF3G8", "t": "Why I Win 9 out of 10 PvP Fights in AION 2", "views": 23325, "date": "2026-12-02"}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 89611, "date": "2026-11-22"}, {"id": "ZSe01hGEVUk", "t": "Chanter Will Get NERFED Hard in Season 2", "views": 33515, "date": "2026-11-18"}]/*END*/;
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? Math.floor(n/1e3) + "K" : String(n);
 // "3 days ago" style upload age, empty when the build gave no date
 const ago = d => { const t = Date.parse(d); if (!d || isNaN(t)) return "";
