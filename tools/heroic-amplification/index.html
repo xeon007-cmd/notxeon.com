@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AION 2 Heroic Amplification Calculator | notXeon</title>
+<meta name="description" content="What +20 to +25 on heroic gear costs in AION 2. Type your Amplify Stone price and see the average kina, taps and stones per stage.">
+<link rel="canonical" href="https://notxeon.com/tools/heroic-amplification/">
+<meta property="og:url" content="https://notxeon.com/tools/heroic-amplification/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AION 2 Heroic Amplification Calculator">
+<meta property="og:description" content="What +20 to +25 on heroic gear costs. Type your Amplify Stone price.">
+<meta property="og:image" content="https://notxeon.com/assets/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@notXeonTV">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url(/assets/Poppins-Regular.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(/assets/Poppins-Medium.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url(/assets/Poppins-Bold.woff2) format("woff2")}
+@font-face{font-family:"Lora";font-weight:400 700;font-display:swap;src:url(/assets/Lora.woff2) format("woff2")}
+:root{--bg:#08090c;--panel:#101116;--panel2:#15171d;--line:#22252d;--fg:#e2e0da;--muted:#968c80;--amber:#e8963e;--hot:#f8bd76;--steel:#6f8aa6;--rim:rgba(232,150,62,.26);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.5 "Poppins",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 400px at 85% -120px,rgba(232,150,62,.13),transparent 70%);background-repeat:no-repeat}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:680px;margin:0 auto;padding-inline:14px}
+.brandbar{border-bottom:1px solid var(--rim)}
+.brandbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--amber),0 0 14px rgba(232,150,62,.35)}
+.wm{font:600 23px/1 "Lora",Georgia,serif;letter-spacing:.03em}
+.socials{display:flex;gap:2px;flex-wrap:wrap}
+.socials a{color:var(--muted);font:500 12.5px "Poppins";padding:5px 7px}
+.socials a:hover{color:var(--fg)}
+header.hero{padding-block:22px 14px}
+h1{font:700 22px/1.2 "Poppins";text-wrap:balance}
+.byline{margin-top:6px;color:var(--muted);font-size:13.5px}
+.byline b{font:600 15px "Lora",Georgia,serif;color:var(--fg);letter-spacing:.02em}
+.byline a{color:var(--amber);font-weight:500}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.fields .wide{grid-column:1/-1}
+label{display:block;font:700 11.5px "Poppins";color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+input,select{width:100%;margin-top:5px;padding:10px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:0;font:500 16px "Poppins"}
+input:focus,select:focus{outline:2px solid var(--amber);outline-offset:0}
+.res{background:var(--panel2);border:1px solid var(--amber);padding:12px;margin-bottom:12px}
+.res span{display:block;font:700 11.5px "Poppins";color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.res b{display:block;font:700 28px/1.2 "Poppins";color:var(--hot)}
+.res small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.scroll{overflow-x:auto;border:1px solid var(--rim);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 3px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px}
+th:first-child,td:first-child{text-align:left;padding-left:8px}
+th:last-child,td:last-child{padding-right:8px}
+th{font:700 9.5px "Poppins";color:var(--muted);text-transform:uppercase;background:var(--panel2)}
+tr:last-child td{border-bottom:0;font-weight:700;color:var(--hot);background:var(--panel2)}
+.cta{padding-block:26px 34px}
+.cta-box{display:flex;gap:18px;align-items:center;padding:20px;background:radial-gradient(500px 200px at 0 0,rgba(232,150,62,.14),transparent 70%),var(--panel);border:1px solid var(--rim)}
+.cta-box img{width:72px;height:72px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--amber),0 0 24px rgba(232,150,62,.4)}
+.cta h2{font:700 19px/1.25 "Poppins";margin-bottom:4px;text-wrap:balance}
+.cta p{color:var(--muted);margin-bottom:12px;font-size:14px}
+.cta-links{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;font:700 13px "Poppins";padding:9px 13px;color:#fff}
+.btn.yt{background:#ff0033}.btn.tw{background:#9146ff}.btn.dc{background:#5865f2}
+.btn:hover{filter:brightness(1.12)}
+footer{padding:22px 0 34px;border-top:1px solid var(--rim);color:var(--muted);font-size:12.5px}
+footer p{margin-bottom:6px}
+@media (min-width:560px){th,td{font-size:14.5px;padding:9px 10px}th{font-size:11.5px}h1{font-size:26px}}
+@media (max-width:520px){.cta-box{flex-direction:column;align-items:flex-start}.cta-box img{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/avatar.webp" alt="notXeon" width="40" height="40"><span class="wm">notXeon</span></a>
+  <nav class="socials" aria-label="notXeon socials">
+    <a href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Twitch</a>
+    <a href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener">Discord</a>
+    <a href="https://www.tiktok.com/@notxeontv" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/notXeonTV" target="_blank" rel="noopener">X</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1>AION 2 Heroic Amplification Calculator</h1>
+  <p class="byline">Made by <b>notXeon</b> · <a href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener">@notXeonTV</a></p>
+</div></header>
+
+<main><div class="wrap">
+  <div class="fields">
+    <label class="wide">Price of 1 stone (kina)<input id="fp" inputmode="text" value="0" autocomplete="off"></label>
+    <label class="wide">Stone<select id="unit"><option value="2">Amplify Stone (Unique)</option><option value="1">Amplify Stone (Heroic)</option></select></label>
+    <label>From<select id="from"><option value="0">+20</option><option value="1">+21</option><option value="2">+22</option><option value="3">+23</option><option value="4">+24</option></select></label>
+    <label>To<select id="to"><option value="1">+21</option><option value="2">+22</option><option value="3">+23</option><option value="4">+24</option><option value="5" selected>+25</option></select></label>
+  </div>
+  <div class="res"><span>Average total</span><b id="oAvg">0</b><small id="oAvgS"></small></div>
+  <div class="scroll"><table id="ct"></table></div>
+</div></main>
+
+<section class="cta"><div class="wrap"><div class="cta-box">
+  <img src="/assets/avatar.webp" alt="notXeon" width="72" height="72">
+  <div>
+    <h2>Not sure if your gear is worth pushing?</h2>
+    <p>I make AION 2 guides on YouTube and stream on Twitch. Ask me anything in the Discord.</p>
+    <div class="cta-links">
+      <a class="btn yt" href="https://www.youtube.com/@notXeonTV" target="_blank" rel="noopener">YouTube @notXeonTV</a>
+      <a class="btn tw" href="https://twitch.tv/notxeon" target="_blank" rel="noopener">Twitch notXeon</a>
+      <a class="btn dc" href="https://discord.gg/8M9PDsFNgk" target="_blank" rel="noopener">notXeons Community</a>
+    </div>
+  </div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <p>© 2026 notXeon</p>
+  <p>Fan made, not official. Not linked to or endorsed by NCSOFT. AION 2 belongs to NCSOFT. Chances are from the table NCSOFT published for Korea, so check in game before you spend.</p>
+</div></footer>
+
+<script>
+(function(){
+var S=[[33,5,6,600000],[25,4,9,900000],[16.5,3,12,1400000],[12.5,2,15,2000000],[10,1,20,3000000]];
+function avg(s){var e=0,v=1,k=0;while(v>1e-12){e+=v;v*=1-Math.min(100,s[0]+s[1]*k)/100;k++}return e}
+function num(v){v=String(v).toLowerCase().replace(/[,\s]/g,'');var m=v.match(/^([\d.]+)([kmb]?)/);if(!m)return 0;return (parseFloat(m[1])||0)*({k:1e3,m:1e6,b:1e9}[m[2]]||1)}
+function f(n){n=Math.round(n);var a=Math.abs(n);if(a>=1e9)return (n/1e9).toFixed(2)+'B';if(a>=1e7)return (n/1e6).toFixed(1)+'M';if(a>=1e6)return (n/1e6).toFixed(2)+'M';return n.toLocaleString('en-US')}
+function g(i){return document.getElementById(i)}
+function calc(){
+var p=num(g('fp').value),u=+g('unit').value,a=+g('from').value,b=+g('to').value;
+if(b<=a){b=a+1;g('to').value=b}
+var h='<tr><th>Stage</th><th>Chance</th><th>Per fail</th><th>Taps</th><th>Stones</th><th>Fee</th><th>Total</th></tr>',T=0,N=0,K=0;
+for(var i=a;i<b;i++){var s=S[i],t=avg(s),n=t*s[2]*u,k=t*s[3];T+=t;N+=n;K+=k;
+h+='<tr><td>+'+(21+i)+'</td><td>'+s[0]+'%</td><td>+'+s[1]+'%</td><td>'+t.toFixed(1)+'</td><td>'+f(n)+'</td><td>'+f(k)+'</td><td>'+f(n*p+k)+'</td></tr>'}
+h+='<tr><td>Sum</td><td></td><td></td><td>'+T.toFixed(1)+'</td><td>'+f(N)+'</td><td>'+f(K)+'</td><td>'+f(N*p+K)+'</td></tr>';
+g('ct').innerHTML=h;
+g('oAvg').textContent=f(N*p+K)+' kina';
+g('oAvgS').textContent=T.toFixed(0)+' taps, '+f(N)+' stones, '+f(K)+' kina fee';
+}
+document.addEventListener('input',calc);document.addEventListener('change',calc);calc();
+})();
+</script>
+</body>
+</html>

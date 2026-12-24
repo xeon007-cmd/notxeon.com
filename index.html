@@ -238,6 +238,14 @@ section{padding-block:70px}
 .doll::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(8,9,12,.75);pointer-events:none}
 
 /* schedule + business */
+.tool{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line);transition:background .2s}
+.tool:last-child{border-bottom:0}
+#tools{scroll-margin-top:96px}
+.tool:hover{background:rgba(232,150,62,.05)}
+.tool b{display:block;font:700 16px/1.3 "Poppins"}
+.tool .g{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.tool .go{flex:none;font:500 13px/1 "Poppins";border:1px solid var(--line);padding:9px 14px;transition:border-color .2s,color .2s}
+.tool:hover .go{border-color:var(--amber);color:var(--hot)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .body{padding:24px 26px 26px}
 .sched{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:4px}
@@ -426,6 +434,21 @@ footer nav a:hover{color:var(--fg)}
     </div>
   </section>
 
+  <!-- tools -->
+  <section id="tools" style="padding-top:0">
+    <div class="wrap">
+      <div class="hud reveal">
+        <div class="tbar"><h2>Tools</h2></div>
+        <div class="tools">
+          <a class="tool" href="https://xeon007-cmd.github.io/aion2-class-changes/" target="_blank" rel="noopener">
+            <span><b>Class Changes</b><span class="g">AION 2</span></span><span class="go">Open</span></a>
+          <a class="tool" href="/tools/heroic-amplification/">
+            <span><b>Heroic Amplification Calculator</b><span class="g">AION 2</span></span><span class="go">Open</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- equipment -->
   <section id="links" style="padding-top:0">
     <div class="wrap">
@@ -514,7 +537,7 @@ footer nav a:hover{color:var(--fg)}
 
 <script>
 // most watched guides (views read from the YouTube API, refreshed by build.py)
-const VIDS = /*VIDS*/[{"id": "wk0KVnIisAM", "t": "My First Thoughts and Plans About Chanter in Season 2", "views": 33025, "date": "2026-12-18"}, {"id": "sGljxHZzmcg", "t": "They Cancelled the Season 2 Stream and Dropped This Instead", "views": 17418, "date": "2026-12-11"}, {"id": "n5kwq_W-Hn4", "t": "The ONLY AION2 Damage Guide You'll Ever Need", "views": 37376, "date": "2026-12-08"}, {"id": "dQ7mnVqF3G8", "t": "Why I Win 9 out of 10 PvP Fights in AION 2", "views": 23102, "date": "2026-12-02"}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 89464, "date": "2026-11-22"}, {"id": "ZSe01hGEVUk", "t": "Chanter Will Get NERFED Hard in Season 2", "views": 33191, "date": "2026-11-18"}]/*END*/;
+const VIDS = /*VIDS*/[{"id": "wk0KVnIisAM", "t": "My First Thoughts and Plans About Chanter in Season 2", "views": 44278, "date": "2026-12-18"}, {"id": "sGljxHZzmcg", "t": "They Cancelled the Season 2 Stream and Dropped This Instead", "views": 17496, "date": "2026-12-11"}, {"id": "n5kwq_W-Hn4", "t": "The ONLY AION2 Damage Guide You'll Ever Need", "views": 38326, "date": "2026-12-08"}, {"id": "dQ7mnVqF3G8", "t": "Why I Win 9 out of 10 PvP Fights in AION 2", "views": 23315, "date": "2026-12-02"}, {"id": "WZwIEYHs-0Y", "t": "The ONLY Season 2 Prep Guide You'll Ever Need", "views": 89603, "date": "2026-11-22"}, {"id": "ZSe01hGEVUk", "t": "Chanter Will Get NERFED Hard in Season 2", "views": 33508, "date": "2026-11-18"}]/*END*/;
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e3 ? Math.floor(n/1e3) + "K" : String(n);
 // "3 days ago" style upload age, empty when the build gave no date
 const ago = d => { const t = Date.parse(d); if (!d || isNaN(t)) return "";
